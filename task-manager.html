@@ -503,6 +503,7 @@
                 <select id="languageSelector" onchange="setLanguage(this.value)" style="padding: 0.6rem 1rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem; background: white; cursor: pointer;">
                     <option value="en">English</option>
                     <option value="fr">Français</option>
+                    <option value="it">Italiano</option>
                 </select>
                 <select id="projectSelector" style="display: none; padding: 0.6rem 1rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem; background: white; cursor: pointer; min-width: 180px;">
                 </select>
@@ -885,6 +886,7 @@
                 'notif.initializingFolder': 'Initializing folder...',
                 'notif.filesInitialized': 'Files initialized successfully! (kanban.md and archive.md)',
                 'notif.filesError': 'Error creating files',
+                'notif.loadError': 'Error loading file',
                 'notif.projectLoaded': 'Project "{name}" loaded',
                 'notif.permissionDenied': 'Permission denied for this project',
                 'notif.projectError': 'Error switching project',
@@ -932,7 +934,8 @@
                 // Language selector
                 'language.label': 'Language:',
                 'language.en': 'English',
-                'language.fr': 'Français'
+                'language.fr': 'Français',
+                'language.it': 'Italiano'
             },
             fr: {
                 // Page title
@@ -1060,6 +1063,7 @@
                 'notif.initializingFolder': 'Initialisation du dossier...',
                 'notif.filesInitialized': 'Fichiers initialisés avec succès ! (kanban.md et archive.md)',
                 'notif.filesError': 'Erreur lors de la création des fichiers',
+                'notif.loadError': 'Erreur lors du chargement du fichier',
                 'notif.projectLoaded': 'Projet "{name}" chargé',
                 'notif.permissionDenied': 'Permission refusée pour ce projet',
                 'notif.projectError': 'Erreur lors du changement de projet',
@@ -1107,7 +1111,185 @@
                 // Language selector
                 'language.label': 'Langue :',
                 'language.en': 'English',
-                'language.fr': 'Français'
+                'language.fr': 'Français',
+                'language.it': 'Italiano'
+            },
+            it: {
+                // Page title
+                'page.title': 'Task Manager Markdown',
+
+                // Header
+                'header.title': '📋 Task Manager',
+                'header.renameProject': 'Rinomina progetto',
+                'header.deleteProject': 'Rimuovi il progetto dalla lista',
+                'header.folder': '📁 Cartella',
+                'header.newTask': '➕ Attività',
+                'header.archives': '📦 Archivi',
+                'header.columns': '⚙️ Colonne',
+
+                // Filters
+                'filters.tags': 'Tag:',
+                'filters.category': 'Categoria:',
+                'filters.user': 'Utente:',
+                'filters.priority': 'Priorità:',
+                'filters.select': 'Seleziona...',
+                'filters.add': '+',
+                'filters.clearAll': '✕ Cancella tutto',
+                'filters.search': 'Cerca nelle attività...',
+                'filters.searchClear': '✕',
+
+                // Welcome screen
+                'welcome.title': 'Benvenuto! 👋',
+                'welcome.description': 'Seleziona la cartella che contiene i tuoi file Markdown (kanban.md e archive.md)',
+                'welcome.start': '📁 Inizia',
+                'welcome.howItWorks': '💡 Come funziona?',
+                'welcome.step1': 'Fai clic su "Inizia" qui sopra',
+                'welcome.step2': 'Seleziona la cartella che contiene i tuoi file Markdown',
+                'welcome.step3': 'L\'app carica automaticamente kanban.md',
+                'welcome.step4': 'Gestisci le attività visivamente con la Kanban',
+                'welcome.step5': 'Le modifiche vengono salvate nei file Markdown',
+                'welcome.browserWarning': '⚠️ Browser supportati: Chrome 86+, Edge 86+, Opera 72+',
+
+                // Task detail modal
+                'taskDetail.title': 'Dettagli attività',
+                'taskDetail.close': 'Chiudi',
+                'taskDetail.delete': '🗑️ Elimina',
+                'taskDetail.archive': '📦 Archivia',
+                'taskDetail.edit': '✏️ Modifica',
+
+                // Task form modal
+                'taskForm.newTask': 'Nuova attività',
+                'taskForm.editTask': 'Modifica attività',
+                'taskForm.titleLabel': 'Titolo *',
+                'taskForm.columnLabel': 'Colonna *',
+                'taskForm.priorityLabel': 'Priorità',
+                'taskForm.priorityNone': 'Nessuna',
+                'taskForm.priorityCritical': 'Critica',
+                'taskForm.priorityHigh': 'Alta',
+                'taskForm.priorityMedium': 'Media',
+                'taskForm.priorityLow': 'Bassa',
+                'taskForm.categoryLabel': 'Categoria',
+                'taskForm.categoryPlaceholder': 'Frontend, Backend...',
+                'taskForm.assignedLabel': 'Assegnata a',
+                'taskForm.assignedPlaceholder': '@alice',
+                'taskForm.createdLabel': 'Creata',
+                'taskForm.startedLabel': 'Iniziata',
+                'taskForm.dueLabel': 'Scadenza',
+                'taskForm.completedLabel': 'Completata',
+                'taskForm.tagsLabel': 'Tag',
+                'taskForm.tagsPlaceholder': '#bug #feature',
+                'taskForm.tagsHelp': 'Separa con spazi',
+                'taskForm.descriptionLabel': 'Descrizione',
+                'taskForm.subtasksLabel': 'Sotto-attività',
+                'taskForm.subtaskPlaceholder': 'Aggiungi una sotto-attività...',
+                'taskForm.subtaskAdd': '+ Aggiungi',
+                'taskForm.notesLabel': 'Note',
+                'taskForm.notesPlaceholder': 'Note tecniche, risultati, decisioni, ecc...',
+                'taskForm.notesHelp': 'Markdown supportato: **grassetto**, *corsivo*, `code`, liste, link, **Sotto-sezioni**:',
+                'taskForm.cancel': 'Annulla',
+                'taskForm.create': 'Crea',
+                'taskForm.save': 'Salva',
+
+                // Columns modal
+                'columns.title': 'Gestisci colonne',
+                'columns.add': '+ Aggiungi colonna',
+
+                // Archives modal
+                'archives.title': '📦 Archivi',
+                'archives.search': 'Cerca negli archivi...',
+                'archives.empty': 'Nessuna attività archiviata',
+
+                // Project selector
+                'projects.select': 'Seleziona un progetto...',
+
+                // Task metadata in detail modal
+                'meta.priority': 'Priorità',
+                'meta.status': 'Stato',
+                'meta.category': 'Categoria',
+                'meta.assigned': 'Assegnata a',
+                'meta.created': 'Data creazione',
+                'meta.started': 'Data inizio',
+                'meta.due': 'Data scadenza',
+                'meta.completed': 'Data completamento',
+                'meta.tags': 'Tag',
+                'meta.description': 'Descrizione',
+                'meta.subtasks': 'Sotto-attività ({completed}/{total})',
+                'meta.notes': 'Note',
+
+                // Empty states
+                'empty.noTasks': 'Nessuna attività',
+
+                // Buttons and actions
+                'action.restore': '↩️ Ripristina',
+                'action.delete': '🗑️',
+                'action.edit': '✏️',
+                'action.moveUp': 'Sposta in alto',
+                'action.moveDown': 'Sposta in basso',
+
+                // Tooltips
+                'tooltip.filterByCategory': 'Filtra per questa categoria',
+                'tooltip.filterByUser': 'Filtra per questo utente',
+                'tooltip.filterByTag': 'Filtra per questo tag',
+                'tooltip.filterByPriority': 'Filtra per questa priorità',
+                'tooltip.doubleClickEdit': 'Doppio clic per modificare',
+                'tooltip.delete': 'Elimina',
+
+                // Notifications
+                'notif.folderLoaded': 'Cartella caricata con successo!',
+                'notif.folderError': 'Errore durante il caricamento della cartella',
+                'notif.initializingFolder': 'Inizializzazione cartella...',
+                'notif.filesInitialized': 'File inizializzati con successo! (kanban.md e archive.md)',
+                'notif.filesError': 'Errore durante la creazione dei file',
+                'notif.loadError': 'Errore durante il caricamento del file',
+                'notif.projectLoaded': 'Progetto "{name}" caricato',
+                'notif.permissionDenied': 'Permesso negato per questo progetto',
+                'notif.projectError': 'Errore durante il cambio progetto',
+                'notif.projectRenamed': 'Progetto rinominato con successo',
+                'notif.projectDeleted': 'Progetto rimosso dalla lista',
+                'notif.renameError': 'Errore durante la rinomina',
+                'notif.projectRestored': 'Progetto ripristinato automaticamente',
+                'notif.taskMoved': 'Attività spostata!',
+                'notif.taskEdited': 'Attività {id} aggiornata!',
+                'notif.taskCreated': 'Attività {id} creata!',
+                'notif.taskArchived': 'Attività archiviata!',
+                'notif.taskDeleted': 'Attività eliminata definitivamente',
+                'notif.taskRestored': 'Attività ripristinata nella colonna originale!',
+
+                // Prompts and confirmations
+                'prompt.projectName': 'Nome progetto (lascia vuoto per usare "{name}"):',
+                'prompt.renameProject': 'Nuovo nome progetto:',
+                'prompt.columnName': 'Nome colonna:',
+                'prompt.columnId': 'ID colonna (es: todo, done):',
+                'prompt.editSubtask': 'Modifica sotto-attività:',
+                'confirm.deleteColumn': 'Eliminare questa colonna?',
+                'confirm.deleteSubtask': 'Eliminare questa sotto-attività?',
+                'confirm.deleteProject': 'Rimuovere il progetto "{name}" dalla lista recente?\n\nQuesto lo rimuove solo dal menu a tendina - i tuoi file non verranno eliminati.',
+                'confirm.archiveTask': 'Archiviare l\'attività "{title}"?',
+                'confirm.deleteTask': '⚠️ ATTENZIONE: Eliminare definitivamente l\'attività "{title}"?\n\nQuesta azione non può essere annullata.',
+                'confirm.deleteTaskFromArchive': '⚠️ ATTENZIONE: Eliminare definitivamente l\'attività "{title}"?\n\nQuesta azione non può essere annullata.\n\nSe vuoi conservarla nella cronologia, usa invece "Archivia".',
+
+                // Alerts
+                'alert.browserNotSupported': 'Il tuo browser non supporta la File System Access API.\n\nUsa Chrome 86+, Edge 86+ oppure Opera 72+.',
+
+                // Subtasks in detail modal
+                'subtask.newPlaceholder': 'Nuova sotto-attività...',
+
+                // Markdown generation
+                'markdown.archiveTitle': '# Archivio Attività',
+                'markdown.archiveDesc': '> Attività archiviate',
+                'markdown.archiveSection': '## ✅ Archivi',
+                'markdown.configSection': '## ⚙️ Configurazione',
+                'markdown.configColumns': '**Colonne**:',
+                'markdown.configCategories': '**Categorie**:',
+                'markdown.configUsers': '**Utenti**:',
+                'markdown.configPriorities': '**Priorità**:',
+                'markdown.configTags': '**Tag**:',
+
+                // Language selector
+                'language.label': 'Lingua:',
+                'language.en': 'English',
+                'language.fr': 'Français',
+                'language.it': 'Italiano'
             }
         };
 
@@ -1224,6 +1406,7 @@
         function updateStaticTexts() {
             // Update page title
             document.title = t('page.title');
+            document.documentElement.lang = currentLanguage;
 
             // Update header
             document.getElementById('headerTitle').textContent = t('header.title');
@@ -1234,8 +1417,16 @@
             document.getElementById('archiveBtn').innerHTML = t('header.archives');
             document.getElementById('manageColsBtn').innerHTML = t('header.columns');
 
-            // Update language selector to match current language
-            document.getElementById('languageSelector').value = currentLanguage;
+            // Update language selector options and selected value
+            const languageSelector = document.getElementById('languageSelector');
+            if (languageSelector) {
+                languageSelector.innerHTML = `
+                    <option value="en">${t('language.en')}</option>
+                    <option value="fr">${t('language.fr')}</option>
+                    <option value="it">${t('language.it')}</option>
+                `;
+                languageSelector.value = currentLanguage;
+            }
 
             // Update welcome screen
             renderWelcomeScreen();
@@ -1628,7 +1819,8 @@
 
                 html += projects.map((p, idx) => {
                     const selected = (isKanbanLoaded && p.name === currentProject) ? 'selected' : '';
-                    const date = new Date(p.lastAccessed).toLocaleDateString('fr-FR');
+                    const localeMap = { en: 'en-US', fr: 'fr-FR', it: 'it-IT' };
+                    const date = new Date(p.lastAccessed).toLocaleDateString(localeMap[currentLanguage] || 'en-US');
                     const displayName = p.customName || p.name;
                     const details = p.customName ? ` (📁 ${p.name})` : '';
                     return `<option value="${idx}" ${selected}>${displayName}${details} - ${date}</option>`;
@@ -1877,7 +2069,7 @@
                     }
                 } else {
                     // Different error (permissions, read error, etc.) - show error and don't overwrite
-                    showNotification(t('notif.loadError') || 'Erreur lors du chargement du fichier', 'error');
+                    showNotification(t('notif.loadError'), 'error');
                     console.error('Error loading kanban.md:', error);
                 }
             }
